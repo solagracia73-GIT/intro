@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>박준규 · 자기소개</title>
+<style>
+  :root{
+    --accent:#2563eb;
+    --text:#1f2937;
+    --muted:#6b7280;
+    --line:#e5e7eb;
+    --bg:#ffffff;
+    --tag-bg:#ffffff;
+  }
+  [data-theme="dark"]{
+    --accent:#60a5fa;
+    --text:#e5e7eb;
+    --muted:#9ca3af;
+    --line:#374151;
+    --bg:#0f172a;
+    --tag-bg:#1e293b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    color:var(--text);
+    background:var(--bg);
+    line-height:1.6;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    transition:background .3s ease,color .3s ease;
+  }
+  .theme-toggle{
+    position:fixed;
+    top:20px;right:20px;
+    z-index:10;
+    border:1px solid var(--line);
+    background:var(--tag-bg);
+    color:var(--text);
+    border-radius:999px;
+    padding:8px 16px;
+    font-size:14px;
+    font-family:inherit;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:7px;
+    transition:background .3s ease,color .3s ease,border-color .3s ease;
+  }
+  .theme-toggle:hover{border-color:var(--accent);color:var(--accent);}
+  .wrap{
+    max-width:720px;
+    margin:0 auto;
+    padding:64px 28px 80px;
+    position:relative;
+    z-index:1;
+  }
+  #bg3d{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    width:100%;
+    height:100%;
+    opacity:.55;
+    transition:opacity .3s ease;
+  }
+  [data-theme="dark"] #bg3d{opacity:.72;}
+  @media (max-width:900px){
+    #bg3d{opacity:.32;}
+    [data-theme="dark"] #bg3d{opacity:.45;}
+  }
+  header{
+    border-bottom:1px solid var(--line);
+    padding-bottom:28px;
+    margin-bottom:36px;
+  }
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:700;
+    margin-bottom:12px;
+  }
+  h1{
+    font-size:34px;
+    font-weight:800;
+    letter-spacing:-.01em;
+    margin-bottom:8px;
+  }
+  .role{
+    font-size:16px;
+    color:var(--muted);
+    font-weight:500;
+  }
+  section{margin-bottom:34px;}
+  h2{
+    font-size:13px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+    font-weight:700;
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  h2::before{
+    content:"";
+    width:18px;height:2px;
+    background:var(--accent);
+    display:inline-block;
+  }
+  p.lead{
+    font-size:17px;
+    line-height:1.75;
+  }
+  .career{list-style:none;}
+  .career li{
+    position:relative;
+    padding-left:18px;
+    margin-bottom:9px;
+    color:var(--text);
+  }
+  .career li::before{
+    content:"";
+    position:absolute;left:0;top:11px;
+    width:6px;height:6px;border-radius:50%;
+    background:var(--accent);
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:6px 14px;
+    font-size:14px;
+    color:var(--text);
+    background:var(--tag-bg);
+    transition:background .3s ease,color .3s ease,border-color .3s ease;
+  }
+  .tag.strong{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:#fff;
+    font-weight:600;
+  }
+  .contact{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 28px;
+    padding-top:8px;
+  }
+  .contact a, .contact span{
+    color:var(--text);
+    text-decoration:none;
+    font-size:15px;
+  }
+  .contact a:hover{color:var(--accent);}
+  .contact .label{
+    color:var(--muted);
+    font-size:13px;
+    margin-right:6px;
+  }
+  footer{
+    margin-top:44px;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    color:var(--muted);
+    font-size:13px;
+  }
+  @media (max-width:520px){
+    .wrap{padding:44px 20px 60px;}
+    h1{font-size:27px;}
+    p.lead{font-size:16px;}
+  }
+</style>
+</head>
+<body>
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+  <button class="theme-toggle" id="themeToggle" aria-label="테마 전환">
+    <span id="themeIcon">🌙</span><span id="themeLabel">다크 모드</span>
+  </button>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">국방출판지원단 · 플랫폼연구개발팀</div>
+      <h1>박준규</h1>
+      <div class="role">플랫폼연구개발팀장 · 5급 사무관 군무원</div>
+    </header>
+
+    <section>
+      <h2>소개</h2>
+      <p class="lead">국방콘텐츠플랫폼의 연구개발을 총괄하며, AI 학습 데이터와 군 교육훈련 콘텐츠 및 3D 시뮬레이션을 전군에 보급하기 위한 사업을 발굴하고 추진하고 있습니다. 민간 콘텐츠 분야와 국방 소프트웨어 분야를 두루 거친 경험을 바탕으로, 구상한 과제를 실제 성과로 완수하는 일에 책임을 다하고자 합니다.</p>
+    </section>
+
+    <section>
+      <h2>걸어온 길</h2>
+      <ul class="career">
+        <li>세종대학교 만화애니메이션과를 졸업하고 네이버웹툰 작가, SKT 모바일콘텐츠 CP, 애니메이션 감독 및 스토리보더로 활동하였습니다.</li>
+        <li>해군특수전 모의훈련체계 SW개발팀장으로 재직하며 콘텐츠 분야에서 국방 소프트웨어 분야로 전문 영역을 확장하였습니다.</li>
+        <li>군무원 임용 이후 M콘텐츠 플랫폼, 공용 3D모델 DB, 스마트 퍼블리싱, 부대마크 표준화, 3D 프린팅을 연구개발하여 사업화하였습니다.</li>
+        <li>관련 업무의 정착을 위하여 2개 과 6개 팀의 신설에 기여하였습니다.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>요즘 관심사</h2>
+      <div class="tags">
+        <span class="tag">AI 합성데이터 플랫폼</span>
+        <span class="tag">3D 그래픽 기반 적 무기 합성데이터 제작</span>
+        <span class="tag">골프</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>강점</h2>
+      <div class="tags">
+        <span class="tag strong">기획력</span>
+        <span class="tag strong">추진력</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>연락처</h2>
+      <div class="contact">
+        <span><span class="label">전화</span><a href="tel:01094470258">010-9447-0258</a></span>
+        <span><span class="label">이메일</span><a href="mailto:bat1973@naver.com">bat1973@naver.com</a></span>
+      </div>
+    </section>
+
+    <footer>© 2026 박준규 · 국방출판지원단 플랫폼연구개발팀</footer>
+  </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+  // ===== 우측 상단 3D 와이어프레임 탱크 (퍼스펙티브 카메라 턴테이블) =====
+  window.__setWireColor = function(){};
+  (function(){
+    if(typeof THREE==='undefined') return;
+    var canvas=document.getElementById('bg3d');
+    var renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+    var scene=new THREE.Scene();
+    var camera=new THREE.PerspectiveCamera(38,1,0.1,100);
+
+    var mat=new THREE.MeshBasicMaterial({color:0x2563eb,wireframe:true,transparent:true,opacity:0.95});
+
+    function box(w,h,d,s){var g=new THREE.BoxGeometry(w,h,d,s&&s[0]||4,s&&s[1]||3,s&&s[2]||4);return new THREE.Mesh(g,mat);}
+    function cyl(rt,rb,h,seg,hs){return new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||24,hs||6),mat);}
+
+    var tank=new THREE.Group();
+
+    // 하부 차체
+    var hull=box(4.0,0.7,2.0,[14,4,8]); hull.position.y=0.85; tank.add(hull);
+    // 경사 전면 장갑(글라시스)
+    var glacis=box(1.2,0.85,2.0,[5,4,8]); glacis.position.set(2.25,0.78,0); glacis.rotation.z=0.62; tank.add(glacis);
+    // 후면 엔진 데크
+    var deck=box(1.1,0.45,2.0,[5,2,8]); deck.position.set(-1.9,1.32,0); tank.add(deck);
+    // 펜더(흙받이) 좌우
+    var fenderL=box(4.4,0.08,0.35,[16,1,2]); fenderL.position.set(0,1.18,1.12); tank.add(fenderL);
+    var fenderR=box(4.4,0.08,0.35,[16,1,2]); fenderR.position.set(0,1.18,-1.12); tank.add(fenderR);
+
+    // 포탑(다면체) + 방패
+    var turret=cyl(1.0,1.25,0.8,8,5); turret.position.set(-0.15,1.75,0); turret.rotation.y=Math.PI/8; tank.add(turret);
+    var mantlet=box(0.5,0.5,0.7,[3,4,4]); mantlet.position.set(0.95,1.7,0); tank.add(mantlet);
+    var hatch=cyl(0.32,0.32,0.18,16,2); hatch.position.set(-0.5,2.2,0.35); tank.add(hatch);
+    // 주포 + 머즐 브레이크
+    var barrel=cyl(0.14,0.16,3.2,16,10); barrel.rotation.z=Math.PI/2; barrel.position.set(2.6,1.72,0); tank.add(barrel);
+    var muzzle=cyl(0.22,0.22,0.45,16,2); muzzle.rotation.z=Math.PI/2; muzzle.position.set(4.05,1.72,0); tank.add(muzzle);
+    // 안테나
+    var ant=cyl(0.015,0.015,1.3,5,4); ant.position.set(-0.9,2.65,0.55); ant.rotation.z=0.12; tank.add(ant);
+
+    // 궤도 외곽(좌우) + 로드휠/구동륜/유도륜/지지륜
+    function runningGear(z){
+      var track=box(4.5,0.7,0.5,[18,3,2]); track.position.set(0,0.45,z); tank.add(track);
+      var drive=cyl(0.42,0.42,0.42,18,2); drive.rotation.x=Math.PI/2; drive.position.set(2.05,0.45,z); tank.add(drive);
+      var idler=cyl(0.40,0.40,0.42,18,2); idler.rotation.x=Math.PI/2; idler.position.set(-2.05,0.45,z); tank.add(idler);
+      for(var i=0;i<6;i++){
+        var w=cyl(0.32,0.32,0.30,16,2); w.rotation.x=Math.PI/2;
+        w.position.set(-1.5+i*0.6,0.4,z); tank.add(w);
+      }
+      for(var j=0;j<3;j++){
+        var r=cyl(0.13,0.13,0.26,12,2); r.rotation.x=Math.PI/2;
+        r.position.set(-1.0+j*1.0,0.82,z); tank.add(r);
+      }
+    }
+    runningGear(1.05);
+    runningGear(-1.05);
+
+    // 중심 보정
+    tank.position.y=-1.0;
+    scene.add(tank);
+
+    window.__setWireColor=function(dark){ mat.color.set(dark?0x7cb0ff:0x2563eb); };
+
+    // ---- 우측 상단 배치: setViewOffset 로 피사체를 화면 우상단으로 ----
+    var R=11, A=0;
+    function resize(){
+      var w=window.innerWidth,h=window.innerHeight;
+      renderer.setSize(w,h,false);
+      camera.aspect=w/h;
+      // 가상 2배 프레임 중 좌하단 사분면을 표시 → 원점의 피사체가 우상단에 위치
+      camera.setViewOffset(w*2, h*2, 0, h*0.92, w, h);
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize',resize); resize();
+
+    function animate(){
+      requestAnimationFrame(animate);
+      A+=0.0045;                       // 카메라가 탱크 주위를 천천히 공전
+      camera.position.set(Math.sin(A)*R, 3.2+Math.sin(A*0.6)*0.8, Math.cos(A)*R);
+      camera.lookAt(0,0,0);
+      renderer.render(scene,camera);
+    }
+    animate();
+  })();
+</script>
+<script>
+  (function(){
+    var root=document.documentElement;
+    var btn=document.getElementById('themeToggle');
+    var icon=document.getElementById('themeIcon');
+    var label=document.getElementById('themeLabel');
+    function apply(dark){
+      root.setAttribute('data-theme', dark?'dark':'light');
+      icon.textContent=dark?'☀️':'🌙';
+      label.textContent=dark?'라이트 모드':'다크 모드';
+      if(window.__setWireColor) window.__setWireColor(dark);
+    }
+    var dark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+    apply(dark);
+    btn.addEventListener('click',function(){
+      dark=root.getAttribute('data-theme')!=='dark';
+      apply(dark);
+    });
+  })();
+</script>
+</body>
+</html>
